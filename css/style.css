@@ -4982,6 +4982,18 @@ html[data-theme="dark"] .music-player {
   transform: translateY(-2px);
 }
 
+/* The page content link style has a bottom underline/padding that would
+   otherwise push the flex content toward the bottom of the card. */
+.post-content .friend-card {
+  padding: 18px;
+  background-image: none;
+  color: var(--text);
+}
+
+.post-content .friend-card:hover {
+  background-size: 0 0;
+}
+
 .friend-avatar {
   display: grid;
   place-items: center;
