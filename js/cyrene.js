@@ -1502,8 +1502,13 @@
         }).then(function (result) {
           if (result.error) throw result.error;
           showMessage(status, t('commentsSent', '登录链接已发送，请查收邮箱。'));
-        }).catch(function () {
-          showMessage(status, t('commentsError', '操作失败，请稍后再试。'), true);
+        }).catch(function (error) {
+          var message = error && error.message ? error.message : t('commentsError', '操作失败，请稍后再试。');
+          if (error && (error.status === 429 || /rate limit/i.test(message))) {
+            message = '邮件发送太频繁，请稍后再试。';
+          }
+          showMessage(status, message, true);
+          if (window.console && window.console.error) window.console.error(error);
         }).then(function () {
           button.disabled = false;
         });
