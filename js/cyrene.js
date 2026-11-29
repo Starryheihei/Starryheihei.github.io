@@ -1389,6 +1389,339 @@
     setTrack(index, false, true);
   }
 
+  function initHomeComments() {
+    var root = $('#home-comments');
+    if (!root) return;
+
+    var config = window.CYRENE_CONFIG && window.CYRENE_CONFIG.homeComments;
+    if (!config || !config.enabled || !config.url || !config.key) return;
+
+    var authBox = $('#comment-auth');
+    var listBox = $('#comment-list');
+    if (!authBox || !listBox) return;
+
+    var labels = (window.CYRENE_CONFIG && window.CYRENE_CONFIG.strings) || {};
+    var currentUser = null;
+    var currentProfile = null;
+
+    function t(key, fallback) {
+      return labels[key] || fallback;
+    }
+
+    function showMessage(element, text, isError) {
+      if (!element) return;
+      element.textContent = text;
+      element.className = 'comment-status' + (isError ? ' is-error' : '');
+    }
+
+    if (!window.supabase) {
+      authBox.innerHTML = '';
+      showMessage(authBox, t('commentsError', '评论组件加载失败，请刷新重试。'), true);
+      return;
+    }
+
+    if (!window.__cyreneCommentClient) {
+      window.__cyreneCommentClient = window.supabase.createClient(config.url, config.key, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+    }
+    var client = window.__cyreneCommentClient;
+
+    function formatDate(value) {
+      try {
+        return new Date(value).toLocaleString();
+      } catch (error) {
+        return '';
+      }
+    }
+
+    function fetchProfile() {
+      if (!currentUser) return Promise.resolve(null);
+      return client.from('comment_whitelist')
+        .select('display_name,is_admin')
+        .maybeSingle()
+        .then(function (result) {
+          if (result.error) throw result.error;
+          return result.data || null;
+        });
+    }
+
+    function renderLoggedOut() {
+      authBox.innerHTML = '';
+
+      var wrap = doc.createElement('div');
+      wrap.className = 'comment-login-wrap';
+
+      var heading = doc.createElement('p');
+      heading.className = 'comment-login-title';
+      heading.textContent = t('commentsLogin', '登录后留言');
+      wrap.appendChild(heading);
+
+      var hint = doc.createElement('p');
+      hint.className = 'comments-muted';
+      hint.textContent = t('commentsLoginHint', '输入邮箱，我们会发一封登录链接给你。');
+      wrap.appendChild(hint);
+
+      var form = doc.createElement('form');
+      form.className = 'comment-login';
+
+      var input = doc.createElement('input');
+      input.type = 'email';
+      input.required = true;
+      input.placeholder = t('commentsEmail', '邮箱');
+      input.setAttribute('aria-label', t('commentsEmail', '邮箱'));
+      form.appendChild(input);
+
+      var button = doc.createElement('button');
+      button.type = 'submit';
+      button.className = 'comment-submit';
+      button.textContent = t('commentsSend', '发送登录链接');
+      form.appendChild(button);
+
+      var status = doc.createElement('p');
+      status.className = 'comment-status';
+      form.appendChild(status);
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var email = input.value.trim();
+        if (!email) return;
+
+        button.disabled = true;
+        showMessage(status, t('commentsSending', '发送中……'));
+
+        client.auth.signInWithOtp({
+          email: email,
+          options: {
+            emailRedirectTo: window.location.origin + window.location.pathname
+          }
+        }).then(function (result) {
+          if (result.error) throw result.error;
+          showMessage(status, t('commentsSent', '登录链接已发送，请查收邮箱。'));
+        }).catch(function () {
+          showMessage(status, t('commentsError', '操作失败，请稍后再试。'), true);
+        }).then(function () {
+          button.disabled = false;
+        });
+      });
+
+      wrap.appendChild(form);
+      authBox.appendChild(wrap);
+    }
+
+    function makeLogoutButton() {
+      var button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'comment-logout';
+      button.textContent = t('commentsLogout', '退出登录');
+      button.addEventListener('click', function () {
+        client.auth.signOut().then(function () {
+          currentUser = null;
+          currentProfile = null;
+          renderLoggedOut();
+          loadComments(null);
+        });
+      });
+      return button;
+    }
+
+    function renderComposer() {
+      authBox.innerHTML = '';
+
+      var wrap = doc.createElement('div');
+      wrap.className = 'comment-composer';
+
+      var head = doc.createElement('div');
+      head.className = 'comment-composer-head';
+
+      var who = doc.createElement('p');
+      who.className = 'comment-who';
+      who.textContent = currentProfile.display_name + (currentProfile.is_admin ? ' · ' + t('commentsAdmin', '管理员') : '');
+      head.appendChild(who);
+      head.appendChild(makeLogoutButton());
+      wrap.appendChild(head);
+
+      var form = doc.createElement('form');
+      form.className = 'comment-form';
+
+      var textarea = doc.createElement('textarea');
+      textarea.required = true;
+      textarea.maxLength = 1000;
+      textarea.rows = 4;
+      textarea.placeholder = t('commentsPlaceholder', '写下想说的话……');
+      form.appendChild(textarea);
+
+      var actions = doc.createElement('div');
+      actions.className = 'comment-form-actions';
+
+      var status = doc.createElement('p');
+      status.className = 'comment-status';
+
+      var button = doc.createElement('button');
+      button.type = 'submit';
+      button.className = 'comment-submit';
+      button.textContent = t('commentsSubmit', '发表留言');
+
+      actions.appendChild(status);
+      actions.appendChild(button);
+      form.appendChild(actions);
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var content = textarea.value.trim();
+        if (!content) return;
+
+        button.disabled = true;
+        showMessage(status, t('commentsSending', '发送中……'));
+
+        client.from('comments').insert({
+          page: 'home',
+          author_id: currentUser.id,
+          author_name: '',
+          content: content
+        }).then(function (result) {
+          if (result.error) throw result.error;
+          textarea.value = '';
+          showMessage(status, t('commentsPosted', '已发表。'));
+          loadComments(currentProfile);
+        }).catch(function () {
+          showMessage(status, t('commentsError', '操作失败，请稍后再试。'), true);
+        }).then(function () {
+          button.disabled = false;
+        });
+      });
+
+      wrap.appendChild(form);
+      authBox.appendChild(wrap);
+    }
+
+    function renderNotWhitelisted() {
+      authBox.innerHTML = '';
+
+      var wrap = doc.createElement('div');
+      wrap.className = 'comment-not-whitelisted';
+
+      var text = doc.createElement('p');
+      text.className = 'comments-muted';
+      text.textContent = t('commentsNotWhitelisted', '你已登录，但还不在白名单里。');
+      wrap.appendChild(text);
+      wrap.appendChild(makeLogoutButton());
+      authBox.appendChild(wrap);
+    }
+
+    function loadComments(profile) {
+      listBox.innerHTML = '';
+      var loading = doc.createElement('p');
+      loading.className = 'comments-muted';
+      loading.textContent = t('commentsLoading', '留言加载中……');
+      listBox.appendChild(loading);
+
+      client.from('comments')
+        .select('id,author_name,content,created_at')
+        .eq('page', 'home')
+        .order('created_at', { ascending: false })
+        .limit(100)
+        .then(function (result) {
+          if (!doc.contains(root)) return;
+          if (result.error) throw result.error;
+
+          listBox.innerHTML = '';
+          var comments = result.data || [];
+
+          if (!comments.length) {
+            var empty = doc.createElement('p');
+            empty.className = 'comments-empty';
+            empty.textContent = t('commentsEmpty', '还没有留言，来做第一个吧。');
+            listBox.appendChild(empty);
+            return;
+          }
+
+          comments.forEach(function (comment) {
+            var item = doc.createElement('article');
+            item.className = 'comment-item';
+
+            var meta = doc.createElement('div');
+            meta.className = 'comment-meta';
+
+            var name = doc.createElement('strong');
+            name.textContent = comment.author_name || '匿名';
+            meta.appendChild(name);
+
+            var time = doc.createElement('time');
+            time.textContent = formatDate(comment.created_at);
+            meta.appendChild(time);
+
+            if (profile && profile.is_admin) {
+              var remove = doc.createElement('button');
+              remove.type = 'button';
+              remove.className = 'comment-delete';
+              remove.textContent = t('commentsDelete', '删除');
+              remove.addEventListener('click', function () {
+                if (!window.confirm(t('commentsConfirmDelete', '确定删除这条留言吗？'))) return;
+                remove.disabled = true;
+                client.from('comments').delete().eq('id', comment.id).then(function (deleteResult) {
+                  if (deleteResult.error) {
+                    remove.disabled = false;
+                    return;
+                  }
+                  loadComments(profile);
+                });
+              });
+              meta.appendChild(remove);
+            }
+
+            var body = doc.createElement('p');
+            body.className = 'comment-body';
+            body.textContent = comment.content;
+
+            item.appendChild(meta);
+            item.appendChild(body);
+            listBox.appendChild(item);
+          });
+        })
+        .catch(function () {
+          if (!doc.contains(root)) return;
+          listBox.innerHTML = '';
+          var error = doc.createElement('p');
+          error.className = 'comments-muted is-error';
+          error.textContent = t('commentsError', '操作失败，请稍后再试。');
+          listBox.appendChild(error);
+        });
+    }
+
+    authBox.innerHTML = '';
+    var loading = doc.createElement('p');
+    loading.className = 'comments-muted';
+    loading.textContent = t('commentsLoading', '留言加载中……');
+    authBox.appendChild(loading);
+
+    client.auth.getSession().then(function (result) {
+      var session = result.data && result.data.session;
+      if (!session || !session.user) {
+        currentUser = null;
+        currentProfile = null;
+        renderLoggedOut();
+        loadComments(null);
+        return;
+      }
+
+      currentUser = session.user;
+      return fetchProfile().then(function (profile) {
+        currentProfile = profile;
+        if (profile) renderComposer();
+        else renderNotWhitelisted();
+        loadComments(profile);
+      });
+    }).catch(function () {
+      renderLoggedOut();
+      loadComments(null);
+    });
+  }
+
   function initPostActions() {
     var button = $('.like-btn');
     if (!button) return;
@@ -1738,6 +2071,7 @@
     buildTOC();
     setupLightbox();
     initPostActions();
+    initHomeComments();
     initFollowCount();
     initSongPage();
     initSearch();
