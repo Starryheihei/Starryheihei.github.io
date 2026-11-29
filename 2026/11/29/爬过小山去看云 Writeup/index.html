@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爬过小山去看云 Writeup · Starry&#39;s blog</title>
+  <meta name="description" content="分类：Crypto 考点：Hill，云影密码 Flag：NSSCTF{NOTFLAG} 题目描述 1 2 密文：ymyvzjtxswwktetpyvpfmvcdgywktetpyvpfuedfnzdjsiujvpwktetpyvnzdjpfkjssvacdgywktetpyvnzdjqtincduedfpfkjssne">
+  <meta name="keywords" content="Starry,Starryheihei,Hexo,博客,星光,记忆">
+  <meta name="author" content="Starryheihei">
+  <meta name="theme-color" content="#fff8f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17121c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://starryheihei.github.io/2026/11/29/%E7%88%AC%E8%BF%87%E5%B0%8F%E5%B1%B1%E5%8E%BB%E7%9C%8B%E4%BA%91%20Writeup/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="爬过小山去看云 Writeup · Starry&#39;s blog">
+  <meta property="og:description" content="分类：Crypto 考点：Hill，云影密码 Flag：NSSCTF{NOTFLAG} 题目描述 1 2 密文：ymyvzjtxswwktetpyvpfmvcdgywktetpyvpfuedfnzdjsiujvpwktetpyvnzdjpfkjssvacdgywktetpyvnzdjqtincduedfpfkjssne">
+  <meta property="og:url" content="https://starryheihei.github.io/2026/11/29/%E7%88%AC%E8%BF%87%E5%B0%8F%E5%B1%B1%E5%8E%BB%E7%9C%8B%E4%BA%91%20Writeup/">
+  <meta property="og:site_name" content="Starry&#39;s blog">
+  <meta property="og:image" content="https://starryheihei.github.io/images/avatar.svg">
+  <meta name="twitter:card" content="summary">
+
+  
+  <link rel="icon" href="/images/favicon-starry-3.png">
+  <link rel="apple-touch-icon" href="/images/favicon-starry-3.png">
+  
+  
+  <link rel="alternate" type="application/atom+xml" title="Starry&#39;s blog" href="/atom.xml">
+  
+
+  <script>
+    (function () {
+      try {
+        var key = 'cyrene-theme';
+        var stored = localStorage.getItem(key);
+        var fallback = false;
+        var dark = stored ? stored === 'dark' : (fallback || window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/style.css?v=20261119-12">
+  <style>
+    :root {
+      --accent: #e879a6;
+      --accent-alt: #a98bd8;
+      --radius: 22px;
+      --font-size-base: 16px;
+    }
+    body { font-size: var(--font-size-base); }
+    
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: .35em 0; }
+</style>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+  <div class="bg-petals" id="bg-petals" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Starry&#39;s blog">
+      <span class="brand-mark" aria-hidden="true"><img src="/images/starry-icon.png" alt="" width="34" height="34" loading="eager" decoding="async"></span>
+      <span class="brand-text">Starry&#39;s blog</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="菜单">
+      
+      <a class="nav-link " href="/">首页</a>
+      
+      <a class="nav-link " href="/music/">音乐</a>
+      
+      <a class="nav-link " href="/archives/">归档</a>
+      
+      <a class="nav-link " href="/categories/">分类</a>
+      
+      <a class="nav-link " href="/tags/">标签</a>
+      
+      <a class="nav-link " href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <a class="icon-btn" href="/search/" aria-label="搜索" title="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+        </svg>
+      </a>
+      
+      
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+      
+      <div class="fx-menu">
+        <button class="icon-btn fx-toggle" id="fx-toggle" type="button" aria-label="页面特效" title="页面特效" aria-expanded="false" aria-controls="fx-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"></path>
+            <path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
+          </svg>
+        </button>
+        <div class="fx-panel" id="fx-panel" role="group" aria-label="页面特效" hidden>
+          <p class="fx-panel-title">页面特效</p>
+          <label class="fx-row" for="fx-trail">
+            <span>粉色拖尾</span>
+            <span class="fx-switch">
+              <input type="checkbox" id="fx-trail" role="switch" aria-checked="true" checked>
+              <span class="fx-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="fx-row" for="fx-ripple">
+            <span>点击涟漪</span>
+            <span class="fx-switch">
+              <input type="checkbox" id="fx-ripple" role="switch" aria-checked="true" checked>
+              <span class="fx-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <p class="fx-hint">设置只保存在这台设备</p>
+        </div>
+      </div>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <main class="site-main" id="main">
+    <div class="container">
+      
+<article class="post">
+  <header class="post-header">
+    
+    <div class="post-eyebrow">
+      
+      <a class="eyebrow-link" href="/categories/CTF-Writeup/">CTF Writeup</a>
+      
+    </div>
+    
+    <h1 class="post-title">爬过小山去看云 Writeup</h1>
+    
+<div class="post-meta">
+  <span class="post-meta-item">
+    <time datetime="2026-11-29T11:14:00.000Z">发表于 2026-11-29</time>
+  </span>
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">6 分钟读完</span>
+  
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">2025 字</span>
+  
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">更新于 <time datetime="2026-11-29T12:00:20.391Z">2026-11-29</time></span>
+  
+</div>
+
+  </header>
+
+  
+
+  <div class="post-layout">
+    <div class="post-main">
+      
+      <details class="toc-inline">
+        <summary><span class="toc-title"><span aria-hidden="true">♪</span> 目录</span></summary>
+        <nav class="toc-body" data-toc aria-label="目录"></nav>
+      </details>
+      
+
+      <div class="post-content" id="post-content">
+        <blockquote>
+<p>分类：Crypto<br>
+考点：Hill，云影密码<br>
+Flag：NSSCTF{NOTFLAG}</p>
+</blockquote>
+<hr>
+<h2 id="题目描述">题目描述</h2>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">密文：ymyvzjtxswwktetpyvpfmvcdgywktetpyvpfuedfnzdjsiujvpwktetpyvnzdjpfkjssvacdgywktetpyvnzdjqtincduedfpfkjssne</span><br><span class="line">在山的那头，有3个人，4只鸟，19只羊，11朵云</span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="思路分析">思路分析</h2>
+<p>观察密文的txt文件以及题目描述，由“山”不难联想到Hill密码，而“山的那头”后面那四个字母应该就是Hill密码用的密钥矩阵：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>19</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>11</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}
+3 &amp; 4 \\
+19 &amp; 11
+\end{bmatrix}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">19</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">11</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></p>
+<p>下面简单介绍Hill密码的加密原理。<br>
+Hill 密码是一种基于线性代数的多表替换密码：<br>
+选一个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n \times n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 的矩阵 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span> ，而后进行如下操作</p>
+<ol>
+<li>将字母映射为数字：<code>a=0, b=1, ..., z=25</code></li>
+<li>将明文按 <code>n</code> 个字母一组分组，每组的明文设为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> ，加密完的密文设为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></li>
+<li><strong>加密</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>≡</mo><mi>K</mi><mo separator="true">⋅</mo><mi>P</mi><mspace></mspace><mspace width="0.4444em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>26</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C \equiv K · P \pmod {26}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.4444em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord">26</span><span class="mclose">)</span></span></span></span></li>
+</ol>
+<p>所以<strong>解密</strong>公式：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≡</mo><msup><mi>K</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">⋅</mo><mi>C</mi><mspace></mspace><mspace width="0.4444em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>26</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P \equiv K⁻¹ · C \pmod {26}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.4444em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord">26</span><span class="mclose">)</span></span></span></span><br>
+其中逆矩阵是在模26下的逆矩阵</p>
+<hr>
+<p>但是本题显然没有这么好心，在用Hill密码解完之后，会发现那串解出来的数字只含有01248根本不像明文flag该长的样子，而结合题面的“看云”，不难想到这应该还要用云影密码解密，刚刚说到的“只含01248”正是云影密码的典型特征。<br>
+下面简单介绍一下云影密码：<br>
+云影密码（又称 <strong>01248 密码</strong>）是一种数字替换密码，用 <code>0, 1, 2, 4, 8</code> 这 5 个数字编码所有字母：</p>
+<ul>
+<li><code>1, 2, 4, 8</code> <strong>相加</strong>得到字母序号（A=1, B=2, ..., Z=26）</li>
+<li><code>0</code> 作为<strong>分隔符</strong>，隔开不同字母</li>
+</ul>
+<p><strong>示例：</strong></p>
+<table>
+<thead>
+<tr>
+<th>明文</th>
+<th>字母序号</th>
+<th>拆成 1/2/4/8 的和</th>
+<th>密文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>1</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td>3</td>
+<td>2+1</td>
+<td><code>21</code></td>
+</tr>
+<tr>
+<td>E</td>
+<td>5</td>
+<td>4+1</td>
+<td><code>41</code></td>
+</tr>
+<tr>
+<td>N</td>
+<td>14</td>
+<td>8+4+2</td>
+<td><code>842</code></td>
+</tr>
+<tr>
+<td>O</td>
+<td>15</td>
+<td>8+4+2+1</td>
+<td><code>8421</code></td>
+</tr>
+<tr>
+<td>T</td>
+<td>20</td>
+<td>8+8+4</td>
+<td><code>884</code></td>
+</tr>
+</tbody>
+</table>
+<p>因为 1~15 可由 1/2/4/8 组合表示，而 16~26 通过让数字重复（如 <code>8+8=16</code>、<code>8+8+4=20</code>）覆盖，所以每个字母都能被表示。<br>
+<strong>识别特征：</strong> 看到一串<strong>只由 <code>0, 1, 2, 4, 8</code> 组成</strong>的数字，基本就是云影密码。</p>
+<h2 id="解题步骤">解题步骤</h2>
+<h3 id="Part-1-Hill解密">Part 1. Hill解密</h3>
+<h4 id="Step-1-求出密钥矩阵的逆矩阵">Step 1. 求出密钥矩阵的逆矩阵</h4>
+<p>在Aurora 2026新生赛的Writeup我曾经写过怎么求逆矩阵，这里就不展开了，直接用SageMath一键搞定：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">R = Zmod(<span class="number">26</span>)</span><br><span class="line">K = Matrix(R, [[<span class="number">3</span>, <span class="number">4</span>], [<span class="number">19</span>, <span class="number">11</span>]])</span><br><span class="line">D = K.inverse()</span><br><span class="line"><span class="built_in">print</span>(D)</span><br></pre></td></tr></table></figure>
+<p>求出来的模26逆矩阵命名为解密矩阵 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>K</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">K^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>14</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>21</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>19</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\begin{bmatrix}
+7 &amp; 14 \\
+21 &amp; 19
+\end{bmatrix}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">7</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">21</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">14</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">19</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></span></p>
+<hr>
+<h4 id="Step-2-分组解密">Step 2.分组解密</h4>
+<p>将密文按每组2个进行分组，分别用解密矩阵代入公式 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≡</mo><msup><mi>K</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator="true">⋅</mo><mi>C</mi><mspace></mspace><mspace width="0.4444em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>26</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P \equiv K⁻¹ · C \pmod {26}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≡</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mpunct">⋅</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace allowbreak"></span><span class="mspace" style="margin-right:0.4444em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.3333em;"></span><span class="mord">26</span><span class="mclose">)</span></span></span></span> 进行解密，写成Python就是：</p>
+<p><strong>示例（前几组）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>密文组</th>
+<th>向量</th>
+<th>结果 (记得mod 26)</th>
+<th>明文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ym</code></td>
+<td>(24, 12)</td>
+<td>(24, 14)</td>
+<td><code>yo</code></td>
+</tr>
+<tr>
+<td><code>yv</code></td>
+<td>(24, 21)</td>
+<td>(20, 17)</td>
+<td><code>ur</code></td>
+</tr>
+<tr>
+<td><code>zj</code></td>
+<td>(25, 9)</td>
+<td>(15, 8)</td>
+<td><code>pi</code></td>
+</tr>
+<tr>
+<td><code>tx</code></td>
+<td>(19, 23)</td>
+<td>(13, 8)</td>
+<td><code>ni</code></td>
+</tr>
+<tr>
+<td><code>sw</code></td>
+<td>(18, 22)</td>
+<td>(18, 4)</td>
+<td><code>se</code></td>
+</tr>
+<tr>
+<td><code>wk</code></td>
+<td>(22, 10)</td>
+<td>(8, 6)</td>
+<td><code>ig</code></td>
+</tr>
+<tr>
+<td><code>te</code></td>
+<td>(19, 4)</td>
+<td>(7, 19)</td>
+<td><code>ht</code></td>
+</tr>
+</tbody>
+</table>
+<p>前几组拼接得到 <code>yourpiniseight...</code></p>
+<p>得到的完整明文是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yourpiniseightfourtwozeroeightfourtwoonezeroeighteightfourzerotwofourzeroeightfourzeroonezeroonetwofour</span><br></pre></td></tr></table></figure>
+<p>翻译一下：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Your pin is 842084210884024084010124</span><br></pre></td></tr></table></figure>
+<hr>
+<h3 id="Part-2-云影解密">Part 2. 云影解密</h3>
+<p>这看起来还是不太像明文，结合题目的“看云”以及这串数字的特征——只含01248，猜测应该是还用了云影密码。<br>
+所以先把刚刚那串pin用0作为分隔符分隔开：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">842 8421 884 24 84 1 124</span><br></pre></td></tr></table></figure>
+<p>因为这题比较短，直接手搓就行了，用不着代码，先把每一块的数字加起来：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">14 15 20 6 12 1 7</span><br></pre></td></tr></table></figure>
+<p>按照字母表的顺序翻译成字母即可得到明文flag：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">NOTFLAG</span><br></pre></td></tr></table></figure>
+<h2 id="结果">结果</h2>
+<p>NSSCTF{NOTFLAG}</p>
+<h2 id="总结Starry的碎碎念"><s>总结</s>Starry的碎碎念</h2>
+<p>要擅长看题面，猜话外之意：<br>
+本题的题面是“爬过小山去看云”，里面的核心意象就是“山”和“云”，所以不难猜到用了Hill密码+云影密码。<br>
+当然，<br>
+就算一开始没以“山”猜出Hill密码，看到第二句话的4个数字也能猜出是Hill密码中的2x2密钥矩阵。<br>
+就算一开始没以“云”猜出云影密码，在解题过程中（Hill解密后）敏锐地捕捉到数字特征（只含01248），也能发现是还有一层云影密码加密。</p>
+
+      </div>
+
+      
+      <div class="post-tags">
+        <span class="post-tags-label" aria-hidden="true">#</span>
+        
+        <a class="tag-pill" href="/tags/CTF/">CTF</a>
+        
+        <a class="tag-pill" href="/tags/Crypto/">Crypto</a>
+        
+        <a class="tag-pill" href="/tags/NSSCTF/">NSSCTF</a>
+        
+        <a class="tag-pill" href="/tags/Writeup/">Writeup</a>
+        
+        <a class="tag-pill" href="/tags/%E5%8F%A4%E5%85%B8%E5%AF%86%E7%A0%81/">古典密码</a>
+        
+        <a class="tag-pill" href="/tags/Hill%E5%AF%86%E7%A0%81/">Hill密码</a>
+        
+        <a class="tag-pill" href="/tags/%E4%BA%91%E5%BD%B1%E5%AF%86%E7%A0%81/">云影密码</a>
+        
+      </div>
+      
+
+      
+      <div class="post-actions">
+        <button class="like-btn" type="button" data-path="2026/11/29/爬过小山去看云 Writeup/" aria-pressed="false" aria-label="喜欢">
+          <svg class="like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path>
+          </svg>
+          <span class="like-label">喜欢</span>
+        </button>
+        
+        <a class="follow-btn" href="https://github.com/Starryheihei" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path><path d="M19 3v4M17 5h4"></path>
+          </svg>
+          <span>在 GitHub 关注</span>
+        </a>
+        
+      </div>
+
+      
+      <aside class="license">
+        <span class="license-icon" aria-hidden="true">©</span>
+        <div class="license-body">
+          <p class="license-title">版权声明</p>
+          <p>本文由 Starryheihei 创作，采用 CC BY-NC-SA 4.0 许可协议。</p>
+          <p class="license-links">
+            <span>作者：Starryheihei</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>原文链接：<a href="https://starryheihei.github.io/2026/11/29/%E7%88%AC%E8%BF%87%E5%B0%8F%E5%B1%B1%E5%8E%BB%E7%9C%8B%E4%BA%91%20Writeup/">https://starryheihei.github.io/2026/11/29/%E7%88%AC%E8%BF%87%E5%B0%8F%E5%B1%B1%E5%8E%BB%E7%9C%8B%E4%BA%91%20Writeup/</a></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+          </p>
+        </div>
+      </aside>
+      
+
+      
+      <nav class="post-nav">
+        <span class="post-nav-link is-empty"></span>
+        
+        <a class="post-nav-link post-nav-next" href="/2026/11/29/Wilson%20RSA%20Writeup/">
+          <span class="post-nav-label">下一篇 →</span>
+          <span class="post-nav-title">Wilson RSA Writeup</span>
+        </a>
+        
+      </nav>
+      
+
+      
+
+    </div>
+
+    
+    <aside class="post-toc" id="post-toc">
+      <p class="toc-title"><span aria-hidden="true">♪</span> 目录</p>
+      <nav class="toc-body" data-toc aria-label="目录"></nav>
+    </aside>
+    
+  </div>
+</article>
+
+    </div>
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-brand"><span aria-hidden="true">♪</span> Starry&#39;s blog</p>
+      <p class="footer-line">用记忆与 ♪ 写成 · © 2024–2026 Starryheihei</p>
+      <p class="footer-meta">
+        由 Hexo 驱动 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> · 
+        主题 <span class="footer-theme">Cyrene</span>
+         · 共 5 篇记忆
+      </p>
+      
+    </div>
+  </div>
+</footer>
+
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶端" title="回到顶端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  
+
+<div class="music-player mode-sequence" id="music-player" data-volume="0.55">
+  <audio id="music-audio" preload="metadata"></audio>
+  <a class="music-link" id="music-detail-link" href="/music/" aria-label="打开歌曲详情">
+    <span class="music-disc" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <div class="music-meta">
+      <span class="music-title" id="music-title">再度和你</span>
+      <span class="music-artist" id="music-artist">Cyrene</span>
+    </div>
+  </a>
+  <button class="music-btn music-play" id="music-play" type="button" aria-label="播放" aria-pressed="false">
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"></path></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"></path></svg>
+  </button>
+  <button class="music-btn music-mode" id="music-mode" type="button" aria-label="顺序播放" title="顺序播放">
+    <svg class="mode-icon mode-sequence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 12h15M14 6l6 6-6 6"></path>
+    </svg>
+    <svg class="mode-icon mode-shuffle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M17 14l3 3-3 3M4 17h3c1.8 0 3-1.2 4-2.8"></path>
+    </svg>
+    <svg class="mode-icon mode-loop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"></path>
+    </svg>
+  </button>
+  <button class="music-btn music-list-toggle" id="music-list-toggle" type="button" aria-label="选择歌曲" aria-expanded="false" aria-controls="music-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h10"></path>
+    </svg>
+  </button>
+  <div class="music-panel" id="music-panel" hidden>
+    <div class="music-panel-mode">
+      <span>播放模式</span>
+      <strong id="music-mode-label">顺序播放</strong>
+    </div>
+    <p class="music-panel-title">歌单</p>
+    <div class="music-tracks">
+      
+      <button class="music-track is-active" type="button" data-index="0">
+        <span class="music-track-index">01</span>
+        <span class="music-track-info">
+          <strong>再度和你</strong>
+          <small>Cyrene</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true">♪</span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="1">
+        <span class="music-track-index">02</span>
+        <span class="music-track-info">
+          <strong>蝴蝶</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="2">
+        <span class="music-track-index">03</span>
+        <span class="music-track-info">
+          <strong>光与影的对白</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="3">
+        <span class="music-track-index">04</span>
+        <span class="music-track-info">
+          <strong>越冰船</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="4">
+        <span class="music-track-index">05</span>
+        <span class="music-track-info">
+          <strong>流光</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="5">
+        <span class="music-track-index">06</span>
+        <span class="music-track-info">
+          <strong>心印</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="6">
+        <span class="music-track-index">07</span>
+        <span class="music-track-info">
+          <strong>万分之一的光</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="7">
+        <span class="music-track-index">08</span>
+        <span class="music-track-info">
+          <strong>风之子</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="8">
+        <span class="music-track-index">09</span>
+        <span class="music-track-info">
+          <strong>地府美食家</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="9">
+        <span class="music-track-index">10</span>
+        <span class="music-track-info">
+          <strong>终冕</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="10">
+        <span class="music-track-index">11</span>
+        <span class="music-track-info">
+          <strong>66CCFF</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="11">
+        <span class="music-track-index">12</span>
+        <span class="music-track-info">
+          <strong>辟浪</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="12">
+        <span class="music-track-index">13</span>
+        <span class="music-track-info">
+          <strong>杠上开花</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+    </div>
+  </div>
+</div>
+
+
+
+  
+<script>
+  window.CYRENE_CONFIG = {"defaultDark":false,"stars":true,"petals":true,"cursorGlow":false,"cursorTrail":true,"clickRipple":true,"lightbox":true,"copyCode":true,"giscus":false,"music":{"enable":true,"volume":0.55,"playlist":[{"title":"再度和你","artist":"Cyrene","src":"/music/从未道离去 - 昔涟PV (再度和你).mp3"},{"title":"蝴蝶","artist":"洛天依","src":"/music/洛天依 - 蝴蝶.mp3"},{"title":"光与影的对白","artist":"洛天依","src":"/music/洛天依 - 光与影的对白.mp3"},{"title":"越冰船","artist":"洛天依","src":"/music/洛天依 - 越冰船.mp3"},{"title":"流光","artist":"洛天依","src":"/music/洛天依-流光 (Light Me Up).mp3"},{"title":"心印","artist":"洛天依","src":"/music/洛天依 - 心印.mp3"},{"title":"万分之一的光","artist":"洛天依","src":"/music/洛天依 - 万分之一的光.mp3"},{"title":"风之子","artist":"洛天依","src":"/music/“天大地大 任我出发 随风去啊”《风之子》洛天依14周年生日会 P1 “天大地大 任我出发 随风去啊”《风之子》洛天依14周年生日会.mp3"},{"title":"地府美食家","artist":"洛天依","src":"/music/【2026冰火歌会】夏日启航 P1 “急急如律令 肚肚响地狱”洛天依《地府美食家》【冰火歌会】_41190362849.mp3"},{"title":"终冕","artist":"洛天依","src":"/music/洛天依 - 终冕.mp3"},{"title":"66CCFF","artist":"洛天依","src":"/music/洛天依 - 66CCFF.mp3"},{"title":"辟浪","artist":"洛天依","src":"/music/辟浪【2026拜年纪单品】.mp3"},{"title":"杠上开花","artist":"洛天依","src":"/music/iKz - 杠上开花 feat.洛天依 & 言和_1854100697.mp3"}]},"searchSource":"/search.xml","searchUrl":"/search/","strings":{"toLight":"切换到浅色","toDark":"切换到深色","copy":"复制","copied":"已收进记忆","copyFailed":"复制失败","close":"关闭","preview":"查看大图","like":"喜欢","liked":"已喜欢","followers":"位关注者","musicPlay":"播放","musicPause":"暂停","musicUntitled":"未命名","musicModeSequence":"顺序播放","musicModeShuffle":"乱序播放","musicModeLoop":"单曲循环","searchLoading":"正在翻找记忆……","searchEmpty":"没有找到……要不要换一个词试试？","searchError":"记忆库暂时打不开，请稍后再试。","searchFound":"找到 {count} 条记忆"}};
+</script>
+<script src="/js/cyrene.js?v=20261119-12" defer></script>
+
+
+</body>
+</html>
