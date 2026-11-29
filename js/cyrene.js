@@ -1394,16 +1394,47 @@
     if (!button) return;
 
     var label = button.querySelector('.like-label');
-    var key = 'cyrene-like:' + (button.getAttribute('data-path') || location.pathname);
+    var likeCount = $('#like-count');
+    var viewCount = $('#post-views');
+    var path = button.getAttribute('data-path') || location.pathname;
+    var hash = hashString(path);
+    var likeStorageKey = 'cyrene-liked:' + hash;
+    var viewedStorageKey = 'cyrene-viewed:' + hash;
+    var counterNamespace = 'starryheihei-blog-2026';
+    var counterBase = 'https://abacus.jasoncameron.dev';
     var liked = false;
 
-    try {
-      liked = window.localStorage.getItem(key) === '1';
-    } catch (error) {
-      /* private browsing may block localStorage */
+    function hashString(value) {
+      var hash = 2166136261;
+      for (var i = 0; i < value.length; i += 1) {
+        hash ^= value.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(36);
     }
 
-    function render(value) {
+    function setText(element, value) {
+      if (!element) return;
+      element.textContent = value === null ? '--' : String(value);
+    }
+
+    function counter(mode, key) {
+      if (!window.fetch) return Promise.resolve(null);
+      return fetch(counterBase + '/' + mode + '/' + encodeURIComponent(counterNamespace) + '/' + encodeURIComponent(key), {
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (response) {
+          if (response.status === 404) return { value: 0 };
+          if (!response.ok) throw new Error('counter');
+          return response.json();
+        })
+        .then(function (data) {
+          return data && typeof data.value === 'number' ? data.value : 0;
+        })
+        .catch(function () { return null; });
+    }
+
+    function renderLiked(value) {
       button.classList.toggle('is-liked', value);
       button.setAttribute('aria-pressed', String(value));
       if (label) {
@@ -1411,16 +1442,56 @@
       }
     }
 
-    render(liked);
+    try {
+      liked = window.localStorage.getItem(likeStorageKey) === '1';
+    } catch (error) {
+      /* private browsing may block localStorage */
+    }
+
+    renderLiked(liked);
+    setText(likeCount, null);
+    setText(viewCount, null);
+
+    counter('get', 'like-' + hash).then(function (value) {
+      setText(likeCount, value);
+    });
+
+    var viewed = false;
+    try {
+      viewed = window.sessionStorage.getItem(viewedStorageKey) === '1';
+    } catch (error) {
+      /* ignore storage failures */
+    }
+
+    var viewRequest;
+    if (viewed) {
+      viewRequest = counter('get', 'view-' + hash);
+    } else {
+      viewRequest = counter('hit', 'view-' + hash);
+      try {
+        window.sessionStorage.setItem(viewedStorageKey, '1');
+      } catch (error) {
+        /* ignore storage failures */
+      }
+    }
+    viewRequest.then(function (value) {
+      setText(viewCount, value);
+    });
 
     on(button, 'click', function () {
-      liked = !liked;
+      if (liked) return;
+
+      liked = true;
       try {
-        window.localStorage.setItem(key, liked ? '1' : '0');
+        window.localStorage.setItem(likeStorageKey, '1');
       } catch (error) {
         /* keep the in-memory state working */
       }
-      render(liked);
+      renderLiked(true);
+
+      counter('hit', 'like-' + hash).then(function (value) {
+        setText(likeCount, value);
+      });
 
       if (!reduceMotion) {
         button.classList.remove('is-burst');
