@@ -166,15 +166,15 @@
   </span>
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">3 分钟读完</span>
+  <span class="post-meta-item">9 分钟读完</span>
   
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">1171 字</span>
+  <span class="post-meta-item">3538 字</span>
   
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">更新于 <time datetime="2026-12-01T10:22:12.571Z">2026-12-01</time></span>
+  <span class="post-meta-item">更新于 <time datetime="2026-12-01T17:20:02.713Z">2026-12-02</time></span>
   
 </div>
 
@@ -270,14 +270,156 @@
 <li><code>long double</code>，占位符是<code>%Lf</code>（只有<code>double</code>的精度不够时才会考虑用<code>long double</code>）</li>
 </ul>
 </li>
-<li><strong>字符</strong>类型：<code>char</code>，占位符是<code>%c</code></li>
+<li><strong>字符</strong>类型：<code>char</code>，占位符是<code>%c</code>，本质存储的是字符的<strong>ASCII码</strong>，如<code>'A'</code>其实存储的是其ASCII码129<br>
+顺带一提，大小写之间的ASCII码转换公式是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>大写</mtext><mo>=</mo><mtext>小写</mtext><mo>+</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">大写 = 小写+32</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord cjk_fallback">大写</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord cjk_fallback">小写</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span></span></span></span></li>
 </ul>
 <hr>
 <h3 id="1-4-基本运算符与优先级">1.4 基本运算符与优先级</h3>
 <h4 id="1-4-1-基本运算符">1.4.1 基本运算符</h4>
 <ul>
-<li>算术运算符</li>
+<li><strong>算术运算符</strong>
+<ul>
+<li>
+<p><strong>加法</strong>：<code>a+b</code></p>
+</li>
+<li>
+<p><strong>减法</strong>：<code>a-b</code></p>
+</li>
+<li>
+<p><strong>乘法</strong>：<code>a*b</code></p>
+</li>
+<li>
+<p><strong>除法</strong>：<code>a/b</code></p>
+<ul>
+<li>若<code>a</code>,<code>b</code>均为整数时，<code>a/b</code>的运算结果是<strong>对商取整</strong>（注意<strong>不会四舍五入</strong>，e.g. <code>8/3</code>得<code>2</code>）</li>
+<li>若<code>a</code>,<code>b</code>至少有一个是浮点数时，会先把整数提升为浮点数，输出浮点数，具体输出多少位<strong>看<code>printf</code>要求保留到多少位，没要求就默认保留两位小数</strong>（<strong>浮点数除法会近似计算</strong>），且输出的浮点数类型遵循以下规则：
+<ul>
+<li>按照<code>long double</code>&gt;<code>double</code>&gt;<code>float</code>的优先级，输出<strong>更高优先级类型</strong>的浮点数<br>
+e.g.<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">float</span> a = <span class="number">8.00</span>;</span><br><span class="line"><span class="type">double</span> b = <span class="number">3.0</span>;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;%.lf3&quot;</span>,a/b);</span><br></pre></td></tr></table></figure>
+输出<code>2.667</code>，且这个输出结果是<code>double</code>浮点数类型。</li>
+<li>若<code>a</code>，<code>b</code>优先级一样，<code>a/b</code>的运算结果保持与<code>a</code>,<code>b</code>一样的浮点数类型</li>
 </ul>
+</li>
+</ul>
+<p>其实加减乘法也是同样的取最高优先级的输出规则，比如<code>double</code>-<code>float</code>得到的是<code>double</code>，但由于加减乘法出现不同位浮点数的概率较低，所以这一点就在除法处写了。</p>
+</li>
+<li>
+<p><strong>取模/取余</strong>：<code>a%b</code>（注意<code>a</code>和<code>b</code>必须<strong>都是整数</strong>）</p>
+</li>
+<li>
+<p><strong>没有乘方运算！！</strong>，若需要用到乘方有两种方法：</p>
+<ul>
+<li>用连乘法：e.g. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a^3 = a \times a \times a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>，所以这里可以写作<code>a*a*a</code>；</li>
+<li>引入数学库<code>#include&lt;math.h&gt;</code>：<code>pow(底数,指数)</code>（推荐，可以在指数未知时轻易写出乘方）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>关系运算符</strong>
+<ul>
+<li><strong>大于</strong>：<code>&gt;</code></li>
+<li><strong>小于</strong>：<code>&lt;</code></li>
+<li><strong>大于等于</strong>：<code>&gt;=</code></li>
+<li><strong>小于等于</strong>：<code>&lt;=</code></li>
+<li><strong>等于</strong>：<code>==</code>（为了防止自己只写一个=还发现不了错误，可以在用到相等关系运算符时<strong>把常数写在左边</strong>，因为这样在运行后一定会报错，常数永远没法被赋值！）<br>
+以及<strong>浮点数之间不能用“==”相等关系运算符</strong>，因为浮点数是用二进制近似表示的，存在精度误差<br>
+若涉及浮点数相等关系运算，<strong>算差值的绝对值</strong>，如果差值足够小，我们就认为它们相等：<br>
+<code>fabs(a - b) &lt; 0.000001</code> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> <code>a与b相等</code></li>
+<li><strong>不等于</strong>：<code>!=</code><br>
+<strong>字符数据是可以被关系运算符进行运算的</strong>，比较的是字符的<strong>ASCII码</strong>，e.g.<code>'a'&lt;'b'</code>是永远成立的，因为<code>a</code>的ASCII码是97，<code>b</code>的ASCII码是98。</li>
+</ul>
+</li>
+<li><strong>逻辑运算符</strong>
+<ul>
+<li><strong>与</strong>：<code>&amp;&amp;</code>表示左右两个条件都满足（也叫“<strong>且</strong>”）</li>
+<li><strong>或</strong>：<code>||</code>表示左右两个条件至少有一个满足</li>
+<li><strong>非</strong>：<code>!</code>表示取反，即“不是……”
+<ul>
+<li><strong>用法 1 ：将整数强制转为0或1</strong><br>
+因为C语言里没有专门的“布尔类型”，所以不一定只有0表示真，任何非0的数都可以表示真。<br>
+<strong>C语言里，非0表示真，0表示假</strong><br>
+所有就有了<code>!5 == 0</code> <code>!!5 == 1</code></li>
+<li><strong>用法 2 ：判断不是某个字符</strong><br>
+用字符的ASCII码来判断即可，e.g.要求实现“输入若不是大写字母就报错”：<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">char</span> ch = <span class="string">&#x27;a&#x27;</span>;</span><br><span class="line"><span class="keyword">if</span> (!(ch &gt;= <span class="string">&#x27;A&#x27;</span> &amp;&amp; ch &lt;= <span class="string">&#x27;Z&#x27;</span>))&#123;</span><br><span class="line"> <span class="built_in">printf</span>(<span class="string">&quot;输入错误，请输入大写字母&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>赋值运算符</strong>
+<ul>
+<li><strong>基本赋值运算符</strong>：<code>=</code>，将右边的值存到左边的变量里</li>
+<li><strong>复合赋值运算符</strong>：先进行某些操作再赋值
+<ul>
+<li><strong>加后赋值</strong>：<code>+=</code>，等价于 <code>a = a + b</code></li>
+<li><strong>减后赋值</strong>：<code>-=</code>，等价于 <code>a = a - b</code></li>
+<li><strong>乘后赋值</strong>：<code>*=</code>，等价于 <code>a = a * b</code></li>
+<li><strong>除后赋值</strong>：<code>/=</code>，等价于 <code>a = a / b</code></li>
+<li><strong>取模后赋值</strong>：<code>%=</code>，等价于 <code>a = a % b</code></li>
+<li><strong>按位与后赋值</strong>：<code>&amp;=</code>，等价于 <code>a = a &amp; b</code></li>
+<li><strong>按位或后赋值</strong>：<code>|=</code>，等价于 <code>a = a | b</code></li>
+<li><strong>按位异或后赋值</strong>：<code>^=</code>，等价于 <code>a = a ^ b</code></li>
+<li><strong>左移后赋值</strong>：<code>&lt;&lt;=</code>，等价于 <code>a = a &lt;&lt; b</code><br>
+e.g. <code>int a = 5</code>，那么对<code>a&lt;&lt;=2</code>后得到的<code>a == 20</code>（因为5的二进制是101，左移两位是10100，也即20）</li>
+<li><strong>右移后赋值</strong>：<code>&gt;&gt;=</code>，等价于 <code>a = a &gt;&gt; b</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-4-2-运算符的优先级">1.4.2 运算符的优先级</h4>
+<p><strong>基本运算符的优先级排序</strong>：特殊运算符 &gt; 算数运算符 &gt; 关系运算符 &gt; <strong>除“非”外</strong>的逻辑运算符 &gt; 赋值运算符<br>
+接下来将<strong>由高到低</strong>依次展示运算符的优先级：</p>
+<ul>
+<li><strong>特殊运算符</strong><br>
+其实这一类运算符并没有学名，只是因为它们的优先级特别高，就单独拎成一类：
+<ul>
+<li><strong>括号<code>()</code></strong><br>
+括号的优先级是最高的，通常要加到一些优先级较低的运算符处以提高他们的运算优先级。<br>
+下面总结几种常需要加括号的易错点：
+<ul>
+<li><strong>分子与分母涉及其他运算符时</strong>：<br>
+e.g. 写求根公式时写成<code>-b + sqrt(...) / 2 * a</code>（❌️）<br>
+应该写成 <code>(-b + sqrt(...)) / (2.0 * a)</code>（✅️）</li>
+<li><strong>涉及两种运算符时，尤其是涉及逻辑运算符时</strong><br>
+因为逻辑运算符的优先级非常低，涉及逻辑运算符与其他运算符的混合版时很容易出错，建议只要涉及多种运算符就<strong>统一在想要先运算的运算符处加括号</strong>（<strong>即不确定优先级就加括号</strong>）</li>
+</ul>
+</li>
+<li><strong>非<code>!</code></strong></li>
+<li><strong>负号<code>-</code></strong></li>
+</ul>
+</li>
+<li><strong>算数运算符</strong>
+<ul>
+<li><strong>乘法<code>*</code></strong>、<strong>除法<code>/</code></strong>、<strong>取模<code>%</code></strong></li>
+<li><strong>加法<code>+</code></strong>、<strong>减法<code>-</code></strong></li>
+</ul>
+</li>
+<li><strong>关系运算符</strong>
+<ul>
+<li><strong>大于<code>&gt;</code></strong>、<strong>小于<code>&lt;</code></strong>、<strong>大于等于<code>&gt;=</code></strong>、<strong>小于等于<code>&lt;=</code></strong></li>
+<li><strong>等于<code>==</code></strong>、<strong>不等于<code>!=</code></strong></li>
+</ul>
+</li>
+<li><strong>除“非”外的逻辑运算符</strong>
+<ul>
+<li><strong>与<code>&amp;&amp;</code></strong>：“与”类似算术运算符中的“乘法”，优先级更高</li>
+<li><strong>或<code>||</code></strong>：“或”类似算术运算符中的“加法”，优先级相对更低，是所有常用运算符里优先级最低的，涉及到“与、或同时出现”要警惕优先级问题，不确定的记得加上括号！</li>
+</ul>
+</li>
+<li><strong>赋值运算符</strong><br>
+不可能出现两个赋值运算符同时出现在一个式子中，所以赋值运算符的同一层级内不存在优先级先后</li>
+</ul>
+<p>一个口诀记忆所有的运算符优先级：</p>
+<blockquote>
+<p>括号最高单目强，（() 高于 ! 高于 - ）<br>
+乘除求余加减长，（* / % 高于 + -）<br>
+大小相等排在后，（&gt; &lt; &gt;= &lt;= 高于 == !=）<br>
+与或垫底必加框。（&amp;&amp; 高于 ||，逻辑运算符混用最好加括号）</p>
+</blockquote>
+<hr>
+<h2 id="2">2.</h2>
 
       </div>
 
