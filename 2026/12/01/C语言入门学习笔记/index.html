@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C语言入门学习笔记 · Starry&#39;s blog</title>
+  <meta name="description" content="1.基础框架与数据类型（The Foundation） 1.1 基础骨架 一段以C语言为编译语言的代码必须有如下的骨架： 1 2 3 4 5 # include &amp;lt;stdio.h&amp;gt; //提供输入输出功能 int main () &amp;#123; //规定程序入口点——名为main的函数 //... //程序主体">
+  <meta name="keywords" content="Starry,Starryheihei,Hexo,博客,星光,记忆">
+  <meta name="author" content="Starryheihei">
+  <meta name="theme-color" content="#fff8f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17121c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://starryheihei.github.io/2026/12/01/C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="C语言入门学习笔记 · Starry&#39;s blog">
+  <meta property="og:description" content="1.基础框架与数据类型（The Foundation） 1.1 基础骨架 一段以C语言为编译语言的代码必须有如下的骨架： 1 2 3 4 5 # include &amp;lt;stdio.h&amp;gt; //提供输入输出功能 int main () &amp;#123; //规定程序入口点——名为main的函数 //... //程序主体">
+  <meta property="og:url" content="https://starryheihei.github.io/2026/12/01/C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+  <meta property="og:site_name" content="Starry&#39;s blog">
+  <meta property="og:image" content="https://starryheihei.github.io/images/avatar.svg">
+  <meta name="twitter:card" content="summary">
+
+  
+  <link rel="icon" href="/images/favicon-starry-3.png">
+  <link rel="apple-touch-icon" href="/images/favicon-starry-3.png">
+  
+  
+  <link rel="alternate" type="application/atom+xml" title="Starry&#39;s blog" href="/atom.xml">
+  
+
+  <script>
+    (function () {
+      try {
+        var key = 'cyrene-theme';
+        var stored = localStorage.getItem(key);
+        var fallback = false;
+        var dark = stored ? stored === 'dark' : (fallback || window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/style.css?v=20261119-17">
+  <style>
+    :root {
+      --accent: #e879a6;
+      --accent-alt: #a98bd8;
+      --radius: 22px;
+      --font-size-base: 16px;
+    }
+    body { font-size: var(--font-size-base); }
+    
+  </style>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: .35em 0; }
+</style>
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+  <div class="bg-petals" id="bg-petals" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Starry&#39;s blog">
+      <span class="brand-mark" aria-hidden="true"><img src="/images/starry-icon.png" alt="" width="34" height="34" loading="eager" decoding="async"></span>
+      <span class="brand-text">Starry&#39;s blog</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="菜单">
+      
+      <a class="nav-link " href="/">首页</a>
+      
+      <a class="nav-link " href="/music/">音乐</a>
+      
+      <a class="nav-link " href="/archives/">归档</a>
+      
+      <a class="nav-link " href="/categories/">分类</a>
+      
+      <a class="nav-link " href="/tags/">标签</a>
+      
+      <a class="nav-link " href="/about/">关于</a>
+      
+      <a class="nav-link " href="/friends/">友链</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <a class="icon-btn" href="/search/" aria-label="搜索" title="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+        </svg>
+      </a>
+      
+      
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+        </svg>
+      </button>
+      
+      <div class="fx-menu">
+        <button class="icon-btn fx-toggle" id="fx-toggle" type="button" aria-label="页面特效" title="页面特效" aria-expanded="false" aria-controls="fx-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"></path>
+            <path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"></path>
+          </svg>
+        </button>
+        <div class="fx-panel" id="fx-panel" role="group" aria-label="页面特效" hidden>
+          <p class="fx-panel-title">页面特效</p>
+          <label class="fx-row" for="fx-trail">
+            <span>粉色拖尾</span>
+            <span class="fx-switch">
+              <input type="checkbox" id="fx-trail" role="switch" aria-checked="true" checked>
+              <span class="fx-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label class="fx-row" for="fx-ripple">
+            <span>点击涟漪</span>
+            <span class="fx-switch">
+              <input type="checkbox" id="fx-ripple" role="switch" aria-checked="true" checked>
+              <span class="fx-track" aria-hidden="true"></span>
+            </span>
+          </label>
+          <p class="fx-hint">设置只保存在这台设备</p>
+        </div>
+      </div>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <main class="site-main" id="main">
+    <div class="container">
+      
+<article class="post">
+  <header class="post-header">
+    
+    <div class="post-eyebrow">
+      
+      <a class="eyebrow-link" href="/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0/">编程语言学习</a>
+      
+    </div>
+    
+    <h1 class="post-title">C语言入门学习笔记</h1>
+    
+<div class="post-meta">
+  <span class="post-meta-item">
+    <time datetime="2026-12-01T10:20:00.000Z">发表于 2026-12-01</time>
+  </span>
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">3 分钟读完</span>
+  
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">1171 字</span>
+  
+  
+  <span class="meta-dot" aria-hidden="true">·</span>
+  <span class="post-meta-item">更新于 <time datetime="2026-12-01T10:22:12.571Z">2026-12-01</time></span>
+  
+</div>
+
+  </header>
+
+  
+
+  <div class="post-layout">
+    <div class="post-main">
+      
+      <details class="toc-inline">
+        <summary><span class="toc-title"><span aria-hidden="true">♪</span> 目录</span></summary>
+        <nav class="toc-body" data-toc aria-label="目录"></nav>
+      </details>
+      
+
+      <div class="post-content" id="post-content">
+        <h2 id="1-基础框架与数据类型（The-Foundation）">1.基础框架与数据类型（The Foundation）</h2>
+<h3 id="1-1-基础骨架">1.1 基础骨架</h3>
+<p>一段以C语言为编译语言的代码必须有如下的骨架：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span>   <span class="comment">//提供输入输出功能</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span>&#123;         <span class="comment">//规定程序入口点——名为main的函数</span></span><br><span class="line">    <span class="comment">//...           //程序主体</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;       <span class="comment">//反馈退出状态</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<hr>
+<h3 id="1-2-做一道题的基本思路流程及代码的基本结构">1.2 做一道题的基本思路流程及代码的基本结构</h3>
+<p>拿到一道题，先要弄清楚至少三件事：<strong>输入、处理、输出</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">三件事</th>
+<th style="text-align:left">你要问自己</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">输入</td>
+<td style="text-align:left">程序需要从用户那里拿到什么数据？几个？什么类型？</td>
+</tr>
+<tr>
+<td style="text-align:left">处理</td>
+<td style="text-align:left">拿到数据后要算什么？公式是什么？</td>
+</tr>
+<tr>
+<td style="text-align:left">输出</td>
+<td style="text-align:left">最后要打印什么？什么<strong>格式</strong>？</td>
+</tr>
+</tbody>
+</table>
+<p>这也是代码的基本三要素，任何一道题都由这三部分构成。<br>
+而对于“<strong>处理</strong>”部分，通常有以下几种逻辑结构：</p>
+<ul>
+<li><strong>顺序</strong>结构：代码从上到下，一行一行地执行，没有任何跳跃，以下这些都属于顺序结构的内容。
+<ul>
+<li>赋值<code>int a=b</code></li>
+<li>输入<code>scanf(...)</code></li>
+<li>简单的运算<code>a+b</code></li>
+<li>输出<code>printf(...)</code></li>
+</ul>
+</li>
+<li><strong>选择</strong>结构：程序遇到岔路口，根据条件判断走哪条路，以下这些都属于选择结构的内容。
+<ul>
+<li>单路选择<code>if(...){</code> <code>else if(...){</code> <code>else{</code></li>
+<li>多路选择<code>switch(){</code> <code>case:</code> <code>default:</code></li>
+</ul>
+</li>
+<li><strong>循环</strong>结构：程序遇到重复的工作，在满足条件的情况下反复执行某段代码，以下这些都属于循环结构的内容。
+<ul>
+<li>for循环（次数明确循环）<code>for(...;...;...){</code></li>
+<li>while循环（次数不明确循环）<code>while(){</code></li>
+</ul>
+</li>
+</ul>
+<p>所以弄清<strong>输入、处理、输出</strong>之后，需要着重分析以下几点：</p>
+<ul>
+<li>本题我要用哪几种<strong>逻辑结构</strong>去完成<strong>处理</strong>部分？大体逻辑是怎么样的？</li>
+<li>本题我要用到什么<strong>数据类型</strong>？
+<ul>
+<li><strong>基本数据类型</strong>：<code>int</code> <code>double</code>/<code>float</code> <code>char</code></li>
+<li><strong>字符串（String）</strong>：由<code>char</code>组成的数组。</li>
+<li><strong>数组（Array）</strong>：<strong>同一类型</strong>数据的连续集合，可以理解为“火车车厢”，一节一节往后接，而且接的必须是同种类型的数据；而且数组有顺序，要按顺序接、也要按顺序提取。</li>
+<li><strong>结构体（Struct）</strong>：<strong>不同类型</strong>数据的集合，可以理解为为“打包箱”，里面可以塞各种各样的数据。</li>
+</ul>
+</li>
+</ul>
+<p>所以接下来就来讲讲三大基本数据类型，与数组相关的知识点在第5章。</p>
+<hr>
+<h3 id="1-3-三大基本数据类型">1.3 三大基本数据类型</h3>
+<p>C语言里用三大基本的数据类型，它们分别对应“<strong>整数数据</strong>”“<strong>小数数据</strong>”“<strong>字符数据</strong>”，后面的数组、结构体、字符串等都是它们的集合而已。</p>
+<ul>
+<li><strong>整数</strong>类型：<code>int</code>，占位符是<code>%d</code></li>
+<li><strong>浮点数</strong>类型：
+<ul>
+<li><code>float</code>，占位符是<code>%f</code>，存储空间4字节（一般用于内存敏感或明确要求 32 位的场景）</li>
+<li><code>double</code>，占位符是<code>%lf</code>，存储空间8字节，精度通常更高，C 的默认浮点类型也是<code>double</code>（一般场景都推荐使用<code>double</code>）</li>
+<li><code>long double</code>，占位符是<code>%Lf</code>（只有<code>double</code>的精度不够时才会考虑用<code>long double</code>）</li>
+</ul>
+</li>
+<li><strong>字符</strong>类型：<code>char</code>，占位符是<code>%c</code></li>
+</ul>
+<hr>
+<h3 id="1-4-基本运算符与优先级">1.4 基本运算符与优先级</h3>
+<h4 id="1-4-1-基本运算符">1.4.1 基本运算符</h4>
+<ul>
+<li>算术运算符</li>
+</ul>
+
+      </div>
+
+      
+      <div class="post-tags">
+        <span class="post-tags-label" aria-hidden="true">#</span>
+        
+        <a class="tag-pill" href="/tags/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0/">编程语言学习</a>
+        
+        <a class="tag-pill" href="/tags/C%E8%AF%AD%E8%A8%80%E5%AD%A6%E4%B9%A0/">C语言学习</a>
+        
+      </div>
+      
+
+      
+      <div class="post-actions">
+        <button class="like-btn" type="button" data-path="2026/12/01/C语言入门学习笔记/" aria-pressed="false" aria-label="喜欢">
+          <svg class="like-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"></path>
+          </svg>
+          <span class="like-label">喜欢</span>
+          <span class="like-count" id="like-count">···</span>
+        </button>
+        <span class="post-views" title="阅读量">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.7"></circle>
+          </svg>
+          <span id="post-views">···</span>
+        </span>
+        
+        <a class="follow-btn" href="https://github.com/Starryheihei" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path><path d="M19 3v4M17 5h4"></path>
+          </svg>
+          <span>在 GitHub 关注</span>
+        </a>
+        
+      </div>
+
+      
+      <aside class="license">
+        <span class="license-icon" aria-hidden="true">©</span>
+        <div class="license-body">
+          <p class="license-title">版权声明</p>
+          <p>本文由 Starryheihei 创作，采用 CC BY-NC-SA 4.0 许可协议。</p>
+          <p class="license-links">
+            <span>作者：Starryheihei</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>原文链接：<a href="https://starryheihei.github.io/2026/12/01/C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">https://starryheihei.github.io/2026/12/01/C%E8%AF%AD%E8%A8%80%E5%85%A5%E9%97%A8%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/</a></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+          </p>
+        </div>
+      </aside>
+      
+
+      
+      <nav class="post-nav">
+        <span class="post-nav-link is-empty"></span>
+        
+        <a class="post-nav-link post-nav-next" href="/2026/11/29/%E7%88%AC%E8%BF%87%E5%B0%8F%E5%B1%B1%E5%8E%BB%E7%9C%8B%E4%BA%91%20Writeup/">
+          <span class="post-nav-label">下一篇 →</span>
+          <span class="post-nav-title">爬过小山去看云 Writeup</span>
+        </a>
+        
+      </nav>
+      
+
+      
+
+    </div>
+
+    
+    <aside class="post-toc" id="post-toc">
+      <p class="toc-title"><span aria-hidden="true">♪</span> 目录</p>
+      <nav class="toc-body" data-toc aria-label="目录"></nav>
+    </aside>
+    
+  </div>
+</article>
+
+    </div>
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-brand"><span aria-hidden="true">♪</span> Starry&#39;s blog</p>
+      <p class="footer-line">用记忆与 ♪ 写成 · © 2024–2026 Starryheihei</p>
+      <p class="footer-meta">
+        由 Hexo 驱动 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> · 
+        主题 <span class="footer-theme">Cyrene</span>
+         · 共 6 篇记忆
+      </p>
+      
+    </div>
+  </div>
+</footer>
+
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶端" title="回到顶端">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  
+
+<div class="music-player mode-sequence" id="music-player" data-volume="0.55">
+  <audio id="music-audio" preload="metadata"></audio>
+  <a class="music-link" id="music-detail-link" href="/music/" aria-label="打开歌曲详情">
+    <span class="music-disc" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <div class="music-meta">
+      <span class="music-title" id="music-title">再度和你</span>
+      <span class="music-artist" id="music-artist">Cyrene</span>
+    </div>
+  </a>
+  <button class="music-btn music-play" id="music-play" type="button" aria-label="播放" aria-pressed="false">
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"></path></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"></path></svg>
+  </button>
+  <button class="music-btn music-mode" id="music-mode" type="button" aria-label="顺序播放" title="顺序播放">
+    <svg class="mode-icon mode-sequence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 12h15M14 6l6 6-6 6"></path>
+    </svg>
+    <svg class="mode-icon mode-shuffle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M17 14l3 3-3 3M4 17h3c1.8 0 3-1.2 4-2.8"></path>
+    </svg>
+    <svg class="mode-icon mode-loop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"></path>
+    </svg>
+  </button>
+  <button class="music-btn music-list-toggle" id="music-list-toggle" type="button" aria-label="选择歌曲" aria-expanded="false" aria-controls="music-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h10"></path>
+    </svg>
+  </button>
+  <div class="music-panel" id="music-panel" hidden>
+    <div class="music-panel-mode">
+      <span>播放模式</span>
+      <strong id="music-mode-label">顺序播放</strong>
+    </div>
+    <p class="music-panel-title">歌单</p>
+    <div class="music-tracks">
+      
+      <button class="music-track is-active" type="button" data-index="0">
+        <span class="music-track-index">01</span>
+        <span class="music-track-info">
+          <strong>再度和你</strong>
+          <small>Cyrene</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true">♪</span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="1">
+        <span class="music-track-index">02</span>
+        <span class="music-track-info">
+          <strong>蝴蝶</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="2">
+        <span class="music-track-index">03</span>
+        <span class="music-track-info">
+          <strong>光与影的对白</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="3">
+        <span class="music-track-index">04</span>
+        <span class="music-track-info">
+          <strong>越冰船</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="4">
+        <span class="music-track-index">05</span>
+        <span class="music-track-info">
+          <strong>流光</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="5">
+        <span class="music-track-index">06</span>
+        <span class="music-track-info">
+          <strong>心印</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="6">
+        <span class="music-track-index">07</span>
+        <span class="music-track-info">
+          <strong>万分之一的光</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="7">
+        <span class="music-track-index">08</span>
+        <span class="music-track-info">
+          <strong>风之子</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="8">
+        <span class="music-track-index">09</span>
+        <span class="music-track-info">
+          <strong>地府美食家</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="9">
+        <span class="music-track-index">10</span>
+        <span class="music-track-info">
+          <strong>终冕</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="10">
+        <span class="music-track-index">11</span>
+        <span class="music-track-info">
+          <strong>66CCFF</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="11">
+        <span class="music-track-index">12</span>
+        <span class="music-track-info">
+          <strong>辟浪</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+      <button class="music-track" type="button" data-index="12">
+        <span class="music-track-index">13</span>
+        <span class="music-track-info">
+          <strong>杠上开花</strong>
+          <small>洛天依</small>
+        </span>
+        <span class="music-track-state" aria-hidden="true"></span>
+      </button>
+      
+    </div>
+  </div>
+</div>
+
+
+
+  
+<script>
+  window.CYRENE_CONFIG = {"defaultDark":false,"stars":true,"petals":true,"cursorGlow":false,"cursorTrail":true,"clickRipple":true,"lightbox":true,"copyCode":true,"giscus":false,"music":{"enable":true,"volume":0.55,"playlist":[{"title":"再度和你","artist":"Cyrene","src":"/music/从未道离去 - 昔涟PV (再度和你).mp3"},{"title":"蝴蝶","artist":"洛天依","src":"/music/洛天依 - 蝴蝶.mp3"},{"title":"光与影的对白","artist":"洛天依","src":"/music/洛天依 - 光与影的对白.mp3"},{"title":"越冰船","artist":"洛天依","src":"/music/洛天依 - 越冰船.mp3"},{"title":"流光","artist":"洛天依","src":"/music/洛天依-流光 (Light Me Up).mp3"},{"title":"心印","artist":"洛天依","src":"/music/洛天依 - 心印.mp3"},{"title":"万分之一的光","artist":"洛天依","src":"/music/洛天依 - 万分之一的光.mp3"},{"title":"风之子","artist":"洛天依","src":"/music/“天大地大 任我出发 随风去啊”《风之子》洛天依14周年生日会 P1 “天大地大 任我出发 随风去啊”《风之子》洛天依14周年生日会.mp3"},{"title":"地府美食家","artist":"洛天依","src":"/music/【2026冰火歌会】夏日启航 P1 “急急如律令 肚肚响地狱”洛天依《地府美食家》【冰火歌会】_41190362849.mp3"},{"title":"终冕","artist":"洛天依","src":"/music/洛天依 - 终冕.mp3"},{"title":"66CCFF","artist":"洛天依","src":"/music/洛天依 - 66CCFF.mp3"},{"title":"辟浪","artist":"洛天依","src":"/music/辟浪【2026拜年纪单品】.mp3"},{"title":"杠上开花","artist":"洛天依","src":"/music/iKz - 杠上开花 feat.洛天依 & 言和_1854100697.mp3"}]},"homeComments":{"enabled":true,"url":"https://wlascqrmazmoehuqbluw.supabase.co","key":"sb_publishable_XFomqGL9S4Wpn3lD4Oj2sw_qo8eZcdX"},"searchSource":"/search.xml","searchUrl":"/search/","strings":{"toLight":"切换到浅色","toDark":"切换到深色","copy":"复制","copied":"已收进记忆","copyFailed":"复制失败","close":"关闭","preview":"查看大图","like":"喜欢","liked":"已喜欢","followers":"位关注者","musicPlay":"播放","musicPause":"暂停","musicUntitled":"未命名","musicModeSequence":"顺序播放","musicModeShuffle":"乱序播放","musicModeLoop":"单曲循环","searchLoading":"正在翻找记忆……","searchEmpty":"没有找到……要不要换一个词试试？","searchError":"记忆库暂时打不开，请稍后再试。","searchFound":"找到 {count} 条记忆","commentsLogin":"登录后留言","commentsLoginHint":"输入邮箱，我们会发一封登录链接给你。","commentsEmail":"邮箱","commentsSend":"发送登录链接","commentsSent":"登录链接已发送，请查收邮箱。","commentsLogout":"退出登录","commentsNotWhitelisted":"你已登录，但还不在白名单里。","commentsPlaceholder":"写下想说的话……","commentsSubmit":"发表留言","commentsSending":"发送中……","commentsPosted":"已发表。","commentsEmpty":"还没有留言，来做第一个吧。","commentsDelete":"删除","commentsConfirmDelete":"确定删除这条留言吗？","commentsError":"操作失败，请稍后再试。","commentsLoading":"留言加载中……","commentsAdmin":"管理员"}};
+</script>
+<script src="/js/cyrene.js?v=20261119-17" defer></script>
+
+
+</body>
+</html>
