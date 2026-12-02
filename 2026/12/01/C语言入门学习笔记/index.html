@@ -166,15 +166,15 @@
   </span>
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">9 分钟读完</span>
+  <span class="post-meta-item">18 分钟读完</span>
   
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">3538 字</span>
+  <span class="post-meta-item">7121 字</span>
   
   
   <span class="meta-dot" aria-hidden="true">·</span>
-  <span class="post-meta-item">更新于 <time datetime="2026-12-01T17:20:02.713Z">2026-12-02</time></span>
+  <span class="post-meta-item">更新于 <time datetime="2026-12-02T07:49:09.137Z">2026-12-02</time></span>
   
 </div>
 
@@ -259,19 +259,47 @@
 </ul>
 <p>所以接下来就来讲讲三大基本数据类型，与数组相关的知识点在第5章。</p>
 <hr>
-<h3 id="1-3-三大基本数据类型">1.3 三大基本数据类型</h3>
-<p>C语言里用三大基本的数据类型，它们分别对应“<strong>整数数据</strong>”“<strong>小数数据</strong>”“<strong>字符数据</strong>”，后面的数组、结构体、字符串等都是它们的集合而已。</p>
+<h3 id="1-3-变量与基本数据类型">1.3 变量与基本数据类型</h3>
 <ul>
-<li><strong>整数</strong>类型：<code>int</code>，占位符是<code>%d</code></li>
+<li><strong>变量</strong>
+<ul>
+<li><strong>变量的实质</strong>：变量本质上是内存中的一块空间，通过变量名来访问。定义变量时，编译器会为它分配内存。</li>
+<li><strong>变量的声明与定义</strong>
+<ul>
+<li><strong>定义（分配内存）</strong>：<code>int a</code></li>
+<li><strong>初始化</strong>：<code>int a = 10</code></li>
+<li><strong>声明（不分配内存，只告知存在）</strong>：<code>extern int a</code><em>（a可能在别处赋值）</em></li>
+</ul>
+</li>
+<li><strong>变量的命名原则</strong>
+<ul>
+<li>只能由字母、数字、下划线组成</li>
+<li><strong>不能以数字开头</strong>：<code>1a</code> ❌，<code>a1</code> ✅</li>
+<li>区分大小写：<code>Age</code>和<code>age</code>是两个变量</li>
+<li>不能是涉及C语言语法的词：如<code>int</code></li>
+<li>最好能见名知意</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>基本数据类型</strong><br>
+数据是变量内存储的东西<br>
+C语言里用三大基本的数据类型，它们分别对应“<strong>整数数据</strong>”“<strong>小数数据</strong>”“<strong>字符数据</strong>”，后面的数组、结构体、字符串等都是它们的集合而已。
+<ul>
+<li><strong>整数</strong>类型：<code>int</code>，占位符是<code>%d</code>（<strong>长整型</strong><code>long</code>和<strong>短整型</strong><code>short</code>不常用）</li>
 <li><strong>浮点数</strong>类型：
 <ul>
-<li><code>float</code>，占位符是<code>%f</code>，存储空间4字节（一般用于内存敏感或明确要求 32 位的场景）</li>
-<li><code>double</code>，占位符是<code>%lf</code>，存储空间8字节，精度通常更高，C 的默认浮点类型也是<code>double</code>（一般场景都推荐使用<code>double</code>）</li>
-<li><code>long double</code>，占位符是<code>%Lf</code>（只有<code>double</code>的精度不够时才会考虑用<code>long double</code>）</li>
+<li><strong>单精度浮点</strong><code>float</code>，占位符是<code>%f</code>，存储空间4字节（一般用于内存敏感或明确要求 32 位的场景）</li>
+<li><strong>双精度浮点</strong><code>double</code>，占位符是<code>%lf</code>，存储空间8字节，精度通常更高，C 的默认浮点类型也是<code>double</code>（一般场景都推荐使用<code>double</code>）</li>
+<li><strong>扩展精度浮点</strong><code>long double</code>，占位符是<code>%Lf</code>（只有<code>double</code>的精度不够时才会考虑用<code>long double</code>）</li>
 </ul>
 </li>
 <li><strong>字符</strong>类型：<code>char</code>，占位符是<code>%c</code>，本质存储的是字符的<strong>ASCII码</strong>，如<code>'A'</code>其实存储的是其ASCII码129<br>
 顺带一提，大小写之间的ASCII码转换公式是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>大写</mtext><mo>=</mo><mtext>小写</mtext><mo>+</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">大写 = 小写+32</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord cjk_fallback">大写</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord cjk_fallback">小写</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span></span></span></span></li>
+<li><strong>无符号</strong>：<code>unsigned</code>，修饰整型，只存非负数<br>
+<s>（用<code>sizeof</code>可以查数据类型的大小：<code>printf(&quot;%zu\n&quot;, sizeof(int));</code>）</s></li>
+</ul>
+</li>
 </ul>
 <hr>
 <h3 id="1-4-基本运算符与优先级">1.4 基本运算符与优先级</h3>
@@ -286,7 +314,8 @@
 <p><strong>减法</strong>：<code>a-b</code></p>
 </li>
 <li>
-<p><strong>乘法</strong>：<code>a*b</code></p>
+<p><strong>乘法</strong>：<code>a*b</code><br>
+<strong>注意！！</strong> 写数学公式的时候乘号一定不要习惯性省略了！C语言里每一个乘号都要写成<code>*</code>！</p>
 </li>
 <li>
 <p><strong>除法</strong>：<code>a/b</code></p>
@@ -295,7 +324,7 @@
 <li>若<code>a</code>,<code>b</code>至少有一个是浮点数时，会先把整数提升为浮点数，输出浮点数，具体输出多少位<strong>看<code>printf</code>要求保留到多少位，没要求就默认保留两位小数</strong>（<strong>浮点数除法会近似计算</strong>），且输出的浮点数类型遵循以下规则：
 <ul>
 <li>按照<code>long double</code>&gt;<code>double</code>&gt;<code>float</code>的优先级，输出<strong>更高优先级类型</strong>的浮点数<br>
-e.g.<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">float</span> a = <span class="number">8.00</span>;</span><br><span class="line"><span class="type">double</span> b = <span class="number">3.0</span>;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;%.lf3&quot;</span>,a/b);</span><br></pre></td></tr></table></figure>
+<em>e.g.</em><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">float</span> a = <span class="number">8.00</span>;</span><br><span class="line"><span class="type">double</span> b = <span class="number">3.0</span>;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;%.lf3&quot;</span>,a/b);</span><br></pre></td></tr></table></figure>
 输出<code>2.667</code>，且这个输出结果是<code>double</code>浮点数类型。</li>
 <li>若<code>a</code>，<code>b</code>优先级一样，<code>a/b</code>的运算结果保持与<code>a</code>,<code>b</code>一样的浮点数类型</li>
 </ul>
@@ -309,7 +338,7 @@ e.g.<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="
 <li>
 <p><strong>没有乘方运算！！</strong>，若需要用到乘方有两种方法：</p>
 <ul>
-<li>用连乘法：e.g. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a^3 = a \times a \times a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>，所以这里可以写作<code>a*a*a</code>；</li>
+<li>用连乘法：<em>e.g. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>3</mn></msup><mo>=</mo><mi>a</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a^3 = a \times a \times a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>，所以这里可以写作<code>a*a*a</code></em>；</li>
 <li>引入数学库<code>#include&lt;math.h&gt;</code>：<code>pow(底数,指数)</code>（推荐，可以在指数未知时轻易写出乘方）</li>
 </ul>
 </li>
@@ -331,7 +360,8 @@ e.g.<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="
 </li>
 <li><strong>逻辑运算符</strong>
 <ul>
-<li><strong>与</strong>：<code>&amp;&amp;</code>表示左右两个条件都满足（也叫“<strong>且</strong>”）</li>
+<li><strong>与</strong>：<code>&amp;&amp;</code>表示左右两个条件都满足（也叫“<strong>且</strong>”）<br>
+<strong>注意在C语言中没有连着的不等式！</strong><code>0 &lt; a &lt; 10</code>❌️，要用<code>&amp;&amp;</code>连接两部分：<code>(a &gt; 0) &amp;&amp; (a &lt; 10)</code></li>
 <li><strong>或</strong>：<code>||</code>表示左右两个条件至少有一个满足</li>
 <li><strong>非</strong>：<code>!</code>表示取反，即“不是……”
 <ul>
@@ -380,8 +410,8 @@ e.g. <code>int a = 5</code>，那么对<code>a&lt;&lt;=2</code>后得到的<code
 下面总结几种常需要加括号的易错点：
 <ul>
 <li><strong>分子与分母涉及其他运算符时</strong>：<br>
-e.g. 写求根公式时写成<code>-b + sqrt(...) / 2 * a</code>（❌️）<br>
-应该写成 <code>(-b + sqrt(...)) / (2.0 * a)</code>（✅️）</li>
+<em>e.g. 写求根公式时写成<code>-b + sqrt(...) / 2 * a</code>（❌️）<br>
+应该写成 <code>(-b + sqrt(...)) / (2.0 * a)</code>（✅️）</em></li>
 <li><strong>涉及两种运算符时，尤其是涉及逻辑运算符时</strong><br>
 因为逻辑运算符的优先级非常低，涉及逻辑运算符与其他运算符的混合版时很容易出错，建议只要涉及多种运算符就<strong>统一在想要先运算的运算符处加括号</strong>（<strong>即不确定优先级就加括号</strong>）</li>
 </ul>
@@ -419,7 +449,141 @@ e.g. 写求根公式时写成<code>-b + sqrt(...) / 2 * a</code>（❌️）<br>
 与或垫底必加框。（&amp;&amp; 高于 ||，逻辑运算符混用最好加括号）</p>
 </blockquote>
 <hr>
-<h2 id="2">2.</h2>
+<h2 id="2-输入与输出（Input-＆-Output）">2.输入与输出（Input ＆ Output）</h2>
+<p>第1章讲到，一个C语言程序包括<strong>输入、处理和输出</strong>，本章来着重讲一下<strong>输入和输出</strong>部分，即如何从用户处得到数据，又如何输出数据。</p>
+<h3 id="2-1-输入scanf">2.1 输入<code>scanf</code></h3>
+<ul>
+<li><strong>基本格式</strong>：<code>scanf(&quot;A&quot;,B)</code>
+<ul>
+<li>
+<p>其中<code>A</code>是<strong>期望输入的格式</strong>，<strong>用占位符代表输入的变量</strong><br>
+<em><code>int</code>的占位符是<code>%d</code>，<code>float</code>的占位符是<code>%f</code>，<code>double</code>的占位符是<code>%lf</code>，<code>long double</code>的占位符是<code>%Lf</code>，<code>char</code>的占位符是<code>%c</code></em><br>
+有几种常见的输入格式：（以<code>int</code>为例）</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">输入格式类型</th>
+<th style="text-align:left">期望输入的格式样例</th>
+<th style="text-align:left"><code>scanf</code>的前半部分<code>A</code>应该怎么写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">空格输入</td>
+<td style="text-align:left">1 2 3</td>
+<td style="text-align:left"><code>%d %d %d</code></td>
+</tr>
+<tr>
+<td style="text-align:left">日期输入</td>
+<td style="text-align:left">2026/12/2</td>
+<td style="text-align:left"><code>%d/%d/%d</code></td>
+</tr>
+<tr>
+<td style="text-align:left">时间输入</td>
+<td style="text-align:left">12:00:30</td>
+<td style="text-align:left"><code>%d:%d:%d</code></td>
+</tr>
+<tr>
+<td style="text-align:left">逗号输入</td>
+<td style="text-align:left">3,4,5</td>
+<td style="text-align:left"><code>%d,%d,%d</code></td>
+</tr>
+<tr>
+<td style="text-align:left">坐标输入</td>
+<td style="text-align:left">(1,2)</td>
+<td style="text-align:left"><code>(%d,%d)</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>其中<code>B</code>是<strong>要存进的变量</strong>，必须<strong>按顺序写</strong>，中间用逗号分隔，同时一定<strong>不要忘了加<code>&amp;</code>！！</strong><br>
+<code>scanf</code>写法样例：<code>scanf(&quot;%d/%d/%d&quot;,&amp;year,&amp;month,&amp;day)</code></p>
+</li>
+</ul>
+</li>
+<li><strong>典型例题</strong>
+<ul>
+<li><strong>题目描述</strong><br>
+输入圆半径R、正整数n，计算并输出圆内接正n边形的面积。<br>
+面积公式:nR*Rsin(2π/n)/2。<br>
+C语言中已定义正弦函数sin(x)，其中x是弧度。使用sin(x)需包含头文件math.h。<br>
+π的取值为3.1415926。</li>
+<li><strong>输入</strong><br>
+浮点数圆半径R,正整数n</li>
+<li><strong>输出</strong><br>
+圆内接正n边形面积</li>
+<li><strong>答案</strong><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;math.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span>&#123;</span><br><span class="line">   <span class="type">int</span> n;</span><br><span class="line">   <span class="type">double</span> R;                <span class="comment">//因为半径是浮点数</span></span><br><span class="line">   <span class="built_in">scanf</span>(<span class="string">&quot;%lf,%d&quot;</span>,&amp;R,&amp;n);   <span class="comment">//注意题目输入格式是逗号输入，且先输入半径再输入边数，注意书写顺序</span></span><br><span class="line">   <span class="type">double</span> Area;</span><br><span class="line">   Area = (n*R*R*<span class="built_in">sin</span>(<span class="number">2</span>*<span class="number">3.1415926</span>/n))/(<span class="number">2.0</span>);  <span class="comment">//注意基本运算符的写法，以及除法如果想四舍五入到特定小数位记得要在至少一边取浮点数</span></span><br><span class="line">   <span class="built_in">printf</span>(<span class="string">&quot;Area=%.2lf\n&quot;</span>,Area);</span><br><span class="line">   <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="2-2-输出printf">2.2 输出<code>printf</code></h3>
+<ul>
+<li><strong>基本格式</strong>：<code>printf(&quot;A&quot;,B)</code>
+<ul>
+<li>
+<p>其中<code>A</code>是<strong>期望输出的格式</strong>，<strong>用占位符代表输出的变量</strong>，与输入类似、但有几个注意事项：</p>
+<ul>
+<li>若要指定输出浮点数的位数<code>x</code>，需要<strong>在占位符前加<code>.x</code></strong><br>
+<em>e.g. 若想保留到小数点后四位 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> <code>printf(&quot;%.4lf\n,t&quot;)</code></em></li>
+<li>输出结果之间换行需要<strong>在输出结果后加<code>\n</code></strong>（<strong>建议输出完都要换行，养成好习惯防PE</strong>）</li>
+<li>若要在输出结果之间加空格，<strong>不能简单地<code>printf(&quot;%d &quot;,t)</code>加循环，因为最后一位数据后不能有空格</strong>，应该用选择结构把输出结果和空格分开写：<code>if (i &lt; n) {printf(&quot; &quot;);}</code><br>
+<em>e.g.输出自然数列前10位，输出结果中间用空格隔开</em></li>
+</ul>
+ <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span>&#123;</span><br><span class="line">  <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span> ; i &lt;= <span class="number">10</span> ; i++&gt;)&#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d&quot;</span>,i);</span><br><span class="line">    <span class="keyword">if</span> (i &lt; <span class="number">10</span>&gt;)&#123;</span><br><span class="line">      <span class="built_in">printf</span>(<span class="string">&quot; &quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>若要对齐输出结果，可以<strong>在占位符前加字符宽度<code>n</code></strong>
+<ul>
+<li>右对齐：<code>%nd</code>，即<strong>在左边补空格</strong>直到满足占的字符宽度<br>
+<em>e.g.输出占 8 个字符宽度，右对齐 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> 输出这个整数，总共占 8 格，不够的补空格，空格补在左边（右边对齐）：<code>printf(&quot;%8d&quot;,t)</code></em></li>
+<li>左对齐：<code>%-nd</code>，即<strong>在右边补空格</strong>直到满足占的字符宽度<br>
+<em>e.g.输出占 8 个字符宽度，左对齐 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> 输出这个整数，总共占 8 格，不够的补空格，空格补在右边（左边对齐）：<code>printf(&quot;%8d&quot;,t)</code></em><br>
+！注意，如果数字本身超过了要求的输出字符宽度数，那么输出不会补空格、也不会截断数字，看一组控制输出格式的题：
+<ul>
+<li><strong>例题1.如何把123456789 1 0三个数字两两隔开7个空格？<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> <code>printf(&quot;%8d %8d %8d&quot;,a,b,c)</code></strong>，这里<strong>要用右对齐，因为第一个数字超过了8位</strong>，左补空格的话第一个数字不受影响，如果是右补空格则会导致<code>123456789</code>和<code>1</code>中间没有空格</li>
+<li><strong>例题2.如何把7 1 2三个数字两两隔开7个空格？<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> <code>printf(&quot;%-8d %-8d %-8d&quot;,a,b,c)</code></strong>，这里<strong>要用左对齐，因为第一个数字只有1位</strong>，右补空格的话第一个数字可以补出7个空格，如果是左补空格则会导致<code>7</code>的左边还有7个空格，导致PE</li>
+<li><strong>例题3.如何把2026 10 31三个数字两两隔开7个空格？<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> <code>printf(&quot;%-11d %-9d %-9d&quot;a,b,c)</code></strong>，这里用<strong>左对齐</strong>，<strong>根据数字的实际情况调整字符宽度即可</strong>，这说明例题1其实也可以用左对齐，不过第一个占位符要改为<code>%17d</code></li>
+</ul>
+</li>
+<li>右对齐后左边补0：<code>%0nd</code>，与右对齐一样，只不过补空格变为补0而已</li>
+<li>左对齐后右边补0：<code>%-0nd</code>，与左对齐一样，只不过补空格变为补0而已</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>其中<code>B</code>是<strong>要打印的变量</strong>，必须<strong>按顺序写</strong>，中间用逗号分隔，同时一定<strong>不要加<code>&amp;</code>！！</strong><br>
+<code>printf</code>写法样例：<code>printf(&quot;%d/%d/%d\n&quot;,year,month,day)</code></p>
+</li>
+</ul>
+</li>
+<li><strong>典型例题</strong>
+<ul>
+<li><strong>题目描述</strong><br>
+输入一元二次方程ax^2+bx+c=0的系数a、b、c。<br>
+假设输入始终满足b^2-4ac&gt;0且a不等于0,计算并输出该方程的两个实根。C语言中计算非负实数的平方根函数:double sqrt(double);<br>
+头文件:math.h。<br>
+实根1 =-b + sqrt(b^2-4ac)/2a<br>
+实根2 =-b - sqrt(b^2-4ac)/2a</li>
+<li><strong>输入</strong><br>
+一元二次方程的系数a b c，均为整数<br>
+样例：1 0 -1</li>
+<li><strong>输出</strong><br>
+ax^2+bx+c=0的两个实根，中间用空格隔开，保留到小数点后三位<br>
+样例：x1=1.000 x2=-1.000</li>
+<li><strong>答案</strong><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;math.h&gt;</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="type">int</span> a,b,c;</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d %d %d&quot;</span>,&amp;a,&amp;b,&amp;c);    <span class="comment">//样例中输入的数据中间用空格隔开，此处占位符也得用空格隔开</span></span><br><span class="line">    <span class="type">int</span> delta = b*b - <span class="number">4</span>*a*c;       <span class="comment">//C语言中乘号不能省略</span></span><br><span class="line">    <span class="type">double</span> x1 = -b + <span class="built_in">sqrt</span>(delta)/(<span class="number">2.0</span> * a);   <span class="comment">//想输出小数，必须在分子分母至少一处引入浮点数</span></span><br><span class="line">    <span class="type">double</span> x2 = -b - <span class="built_in">sqrt</span>(delta)/(<span class="number">2.0</span> * a); </span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;x1=%.3lf x2=%.3lf\n&quot;</span>,x1,x2);    <span class="comment">//printf不加&amp;，输出三位小数，中间用空格，输出结果记得加换行</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="3-基本控制流（Flow-of-Control）">3.基本控制流（Flow of Control）</h2>
+<p>讲完了输入和输出，接下来得关注程序的主体——<strong>处理</strong>部分，而处理部分就需要学到基本的控制流结构了。<br>
+C语言的基本控制流结构包括：顺序结构、选择结构、循环结构，下面简单介绍一下三种基本控制流结构。</p>
+<h3 id="3-1-顺序结构">3.1 顺序结构</h3>
+<p>顺序结构就是按书写顺序由上往下的执行命令语句，刚刚1、2章的习题都是只有顺序结构，较为简单。</p>
 
       </div>
 
